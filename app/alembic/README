@@ -1,0 +1,9 @@
+Generic single-database configuration.
+
+Guide
+
+command create database
+```
+PYTHONPATH=. alembic revision --autogenerate -m "init portfolio schema"
+PYTHONPATH=. alembic upgrade head
+```
