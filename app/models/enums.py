@@ -5,9 +5,10 @@ class GlobalRole(str, enum.Enum):
     user = "user"
 
 class TeamRole(str, enum.Enum):
-    super_manager = "super_manager"
     manager = "manager"
-    member = "member"
+    team_leader = "team_leader"
+    employee = "employee"
+    # optional: viewer = "viewer"
 
 class PublishStatus(str, enum.Enum):
     draft = "draft"
@@ -24,3 +25,25 @@ class AssetType(str, enum.Enum):
     file = "file"
     video = "video"
     other = "other"
+
+# NEW
+class ApprovalStatus(str, enum.Enum):
+    draft = "draft"
+    pending = "pending"
+    approved = "approved"
+    rejected = "rejected"
+
+class SkillLevel(str, enum.Enum):
+    beginner = "beginner"
+    intermediate = "intermediate"
+    advanced = "advanced"
+    expert = "expert"
+
+class AccessMode(str, enum.Enum):
+    allow = "allow"
+    deny = "deny"
+
+class EmailStatus(str, enum.Enum):
+    queued = "queued"
+    sent = "sent"
+    failed = "failed"

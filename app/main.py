@@ -9,6 +9,8 @@ from app.routers.assets import router as assets_router
 from app.routers.memberships import router as memberships_router
 from app.routers.departments import router as departments_router
 from app.routers.teams import router as teams_router
+from app.routers.experiences import router as experience_router
+
 
 app = FastAPI(
     title="Portfolio System API",
@@ -39,6 +41,7 @@ app.include_router(teams_router)
 app.include_router(nodes_router)
 app.include_router(assets_router)
 app.include_router(memberships_router)
+app.include_router(experience_router)
 
 @app.get("/health")
 def health():
