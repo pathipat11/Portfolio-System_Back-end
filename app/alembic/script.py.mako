@@ -18,12 +18,9 @@ branch_labels: Union[str, Sequence[str], None] = ${repr(branch_labels)}
 depends_on: Union[str, Sequence[str], None] = ${repr(depends_on)}
 
 
-def upgrade():
-    op.execute("ALTER TABLE users ALTER COLUMN updated_at SET DEFAULT now()")
-    op.execute("ALTER TABLE teams ALTER COLUMN updated_at SET DEFAULT now()")
-    op.execute("ALTER TABLE departments ALTER COLUMN updated_at SET DEFAULT now()")
+def upgrade() -> None:
+${upgrades if upgrades else "    pass"}
 
-def downgrade():
-    op.execute("ALTER TABLE users ALTER COLUMN updated_at DROP DEFAULT")
-    op.execute("ALTER TABLE teams ALTER COLUMN updated_at DROP DEFAULT")
-    op.execute("ALTER TABLE departments ALTER COLUMN updated_at DROP DEFAULT")
+
+def downgrade() -> None:
+${downgrades if downgrades else "    pass"}

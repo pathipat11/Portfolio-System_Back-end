@@ -5,10 +5,8 @@ from app.models.team import Team
 from app.models.enums import TeamRole, GlobalRole
 from app.models.user import User
 
-
 def is_admin(user: User) -> bool:
     return user.global_role == GlobalRole.admin
-
 
 def get_team_role(db: Session, user_id, team_id):
     return (
@@ -16,7 +14,6 @@ def get_team_role(db: Session, user_id, team_id):
         .filter_by(user_id=user_id, team_id=team_id)
         .first()
     )
-
 
 def can_manage_team(db: Session, user: User, team_id) -> bool:
     if is_admin(user):
@@ -28,6 +25,22 @@ def can_manage_team(db: Session, user: User, team_id) -> bool:
 
     return membership.role in (TeamRole.manager, TeamRole.super_manager)
 
+def can_manage_team_vendors(db: Session, user: User, team_id) -> bool:
+    if user.global_role == GlobalRole.admin:
+        return True
+
+    membership = get_team_role(db, user.id, team_id)
+    if not membership:
+        return False
+
+    return membership.role == TeamRole.manager
+
+def can_config_team(db: Session, user: User, team_id) -> bool:
+    if is_admin(user):
+        return True
+
+    membership = get_team_role(db, user.id, team_id)
+    return membership is not None and membership.role == TeamRole.manager
 
 def can_manage_department(db: Session, user: User, department_id) -> bool:
     if is_admin(user):
@@ -45,7 +58,6 @@ def can_manage_department(db: Session, user: User, department_id) -> bool:
         .first()
     )
     return membership is not None
-
 
 def can_publish_node(db: Session, user: User, team_id) -> bool:
     return can_manage_team(db, user, team_id)
