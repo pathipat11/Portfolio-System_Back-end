@@ -12,6 +12,8 @@ from app.routers.teams import router as teams_router
 from app.routers.experiences import router as experience_router
 from app.routers.vendors import router as vendors_router
 from app.routers.skills import router as skills_router
+from app.routers.user_skills import router as user_skills_router
+from app.routers.me import router as me_router
 from app.routers.team_vendor_access import router as team_vendor_access_router
 from app.routers.user_vendor_access import router as user_vendor_access_router
 
@@ -30,6 +32,8 @@ app = FastAPI(
         {"name": "Team Vendor Access", "description": "Team vendor access management"},
         {"name": "User Vendor Override", "description": "User vendor access overrides"},
         {"name": "Experiences", "description": "Experience management"},
+        {"name": "User Skills", "description": "User skill profiles"},
+        {"name": "Me", "description": "Current user profile"},
         {"name": "Content", "description": "Content tree"},
         {"name": "Assets", "description": "File uploads"},
     ],
@@ -54,6 +58,8 @@ app.include_router(skills_router)
 app.include_router(team_vendor_access_router)
 app.include_router(user_vendor_access_router)
 app.include_router(experience_router)
+app.include_router(user_skills_router)
+app.include_router(me_router)
 app.include_router(nodes_router)
 app.include_router(assets_router)
 

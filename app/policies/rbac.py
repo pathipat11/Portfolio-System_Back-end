@@ -15,6 +15,11 @@ def get_team_role(db: Session, user_id, team_id):
         .first()
     )
 
+def is_team_member(db: Session, user: User, team_id) -> bool:
+    if is_admin(user):
+        return True
+    return get_team_role(db, user.id, team_id) is not None
+
 def can_manage_team(db: Session, user: User, team_id) -> bool:
     if is_admin(user):
         return True
@@ -23,7 +28,7 @@ def can_manage_team(db: Session, user: User, team_id) -> bool:
     if not membership:
         return False
 
-    return membership.role in (TeamRole.manager, TeamRole.super_manager)
+    return membership is not None and membership.role == TeamRole.manager
 
 def can_manage_team_vendors(db: Session, user: User, team_id) -> bool:
     if user.global_role == GlobalRole.admin:
@@ -53,7 +58,7 @@ def can_manage_department(db: Session, user: User, department_id) -> bool:
         .filter(
             TeamMembership.user_id == user.id,
             TeamMembership.team_id.in_(select(team_ids.c.id)),
-            TeamMembership.role == TeamRole.super_manager,
+            TeamMembership.role == TeamRole.manager,
         )
         .first()
     )

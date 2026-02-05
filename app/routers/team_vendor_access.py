@@ -41,6 +41,7 @@ def add_vendor_to_team(
     record = TeamVendorAccess(
         team_id=team_id,
         vendor_id=payload.vendor_id,
+        created_by=user.id
     )
     db.add(record)
     db.flush()
@@ -105,7 +106,7 @@ def bulk_add_vendors_to_team(
         return {"added": 0, "skipped_existing": len(vendor_ids)}
     db.execute(
         insert(TeamVendorAccess),
-        [{"team_id": team_id, "vendor_id": vid} for vid in to_add],
+        [{"team_id": team_id, "vendor_id": vid, "created_by": user.id} for vid in to_add],
     )
 
     db.add(
@@ -137,11 +138,21 @@ def list_team_vendors(
     if not can_config_team(db, user, team_id):
         raise HTTPException(403, "Permission denied")
     
-    return (
+    rows = (
         db.query(TeamVendorAccess)
-        .filter_by(team_id=team_id)
+        .filter(TeamVendorAccess.team_id == team_id)
         .all()
     )
+    return [
+        {
+            "id": str(tva.id),
+            "team_id": str(tva.team_id),
+            "vendor_id": str(tva.vendor_id),
+            "created_by": str(tva.created_by) if tva.created_by else None,
+            "created_at": tva.created_at,
+        }
+        for tva in rows
+    ]
     
 @router.get("/available", response_model=list[VendorRead])
 def list_available_vendors_for_team(
@@ -235,7 +246,7 @@ def patch_team_vendors(
         if to_add:
             db.execute(
                 insert(TeamVendorAccess),
-                [{"team_id": team_id, "vendor_id": vid} for vid in to_add],
+                [{"team_id": team_id, "vendor_id": vid, "created_by": user.id} for vid in to_add],
             )
             added = len(to_add)
 
@@ -325,7 +336,7 @@ def replace_team_vendors(
     if to_add:
         db.execute(
             insert(TeamVendorAccess),
-            [{"team_id": team_id, "vendor_id": vid} for vid in to_add],
+            [{"team_id": team_id, "vendor_id": vid, "created_by": user.id} for vid in to_add],
         )
 
     if to_remove:

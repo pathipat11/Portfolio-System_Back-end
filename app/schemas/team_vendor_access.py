@@ -10,6 +10,7 @@ class TeamVendorRead(BaseModel):
     id: UUID
     team_id: UUID
     vendor_id: UUID
+    created_by: UUID | None
     created_at: datetime
 
     class Config:
